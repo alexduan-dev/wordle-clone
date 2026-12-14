@@ -17,3 +17,16 @@ words = load_words()
 answer = pick_word(words)
 print(answer)
 
+def get_guess():
+    while True:
+        word = input("Enter guess").lower()
+        if len(word) != 5:
+            print("The word must be 5 letters long, please retry")
+        elif not word.isalpha():
+            print("Letters only please.")
+        else:
+            return word
+
+
+guess = get_guess()
+print("You guessed:", guess)
