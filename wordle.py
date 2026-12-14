@@ -50,13 +50,17 @@ def show_result(guess, result):
         row += colours[result[i]] + " " + guess[i].upper() + " " + RESET
     print(row)
 
+def play():
+    words = load_words()
+    answer = pick_word(words)
+    for attempt in range(6):
+        guess = get_guess()
+        result = check_guess(guess,answer)
+        show_result(guess,result)
+        if guess == answer:
+            print("You win!")
+            return
+    print("Better luck next time...")
+    print("The answer was", answer)
+play()
 
-words = load_words()
-answer = pick_word(words)
-print(answer)
-
-show_result("paper", check_guess("paper", "apple"))
-
-
-guess = get_guess()
-print("You guessed:", guess)
