@@ -1,5 +1,8 @@
 import random
-
+GREEN = "\033[42m"
+YELLOW = "\033[43m"
+GREY = "\033[100m"
+RESET = "\033[0m"
 
 def load_words():
     words = []
@@ -40,13 +43,19 @@ def check_guess(guess, answer):
                 seen.remove(guess[i])
     return result
             
-
-
+def show_result(guess, result):
+    colours = {"correct": GREEN, "present": YELLOW, "absent": GREY}
+    row = ""
+    for i in range(5):
+        row += colours[result[i]] + " " + guess[i].upper() + " " + RESET
+    print(row)
 
 
 words = load_words()
 answer = pick_word(words)
 print(answer)
+
+show_result("paper", check_guess("paper", "apple"))
 
 
 guess = get_guess()
