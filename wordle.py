@@ -98,4 +98,4 @@ def load_stats():
         return 0, 0
 
 
-main()
+main()a
