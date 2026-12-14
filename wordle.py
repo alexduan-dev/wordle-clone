@@ -59,8 +59,16 @@ def play():
         show_result(guess,result)
         if guess == answer:
             print("You win!")
-            return
+            return True
     print("Better luck next time...")
     print("The answer was", answer)
-play()
+    return False
+
+def main():
+    while True:
+        play()
+        again = input("Play again? (y/n):").lower()
+        if again != "y":
+            break
+
 
