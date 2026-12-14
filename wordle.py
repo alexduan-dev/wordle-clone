@@ -9,7 +9,9 @@ def load_words():
     words = []
     with open("words.txt") as file:
         for line in file:
-            words.append(line.strip())
+            word = line.strip()
+            if word:
+                words.append(word)
     return words
     
 
@@ -98,4 +100,4 @@ def load_stats():
         return 0, 0
 
 
-main()a
+main()
