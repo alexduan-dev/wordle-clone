@@ -1,4 +1,5 @@
 import random
+import os
 GREEN = "\033[42m"
 YELLOW = "\033[43m"
 GREY = "\033[100m"
@@ -64,11 +65,37 @@ def play():
     print("The answer was", answer)
     return False
 
+
 def main():
+    played, won = load_stats()
     while True:
-        play()
+        result = play()
+        played += 1
+        if result:
+            won += 1
+        save_stats(played,won)
+        print("Played:",played, "Won:",won)
         again = input("Play again? (y/n):").lower()
         if again != "y":
             break
 
 
+
+def save_stats(played,won):
+    with open("stats.txt", "w") as file:
+        file.write(str(played) + " " + str(won))
+
+
+def load_stats():
+    if os.path.exists("stats.txt"):
+        with open("stats.txt") as file:
+            text = file.read()
+        parts = text.split()
+        played = int(parts[0])
+        won = int(parts[1])
+        return played, won
+    else:
+        return 0, 0
+
+
+main()
